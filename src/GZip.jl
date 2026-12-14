@@ -1,5 +1,7 @@
 ## gzip file io
 
+# Hello world
+
 """
 GZip.jl: A Julia interface for gzip functions in zlib
 
