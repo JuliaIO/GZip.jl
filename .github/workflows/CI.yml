@@ -16,6 +16,9 @@ jobs:
       actions: write
       contents: read
     runs-on: ${{ matrix.os }}
+    env:
+      # Empty (no effect) except where the matrix entry sets it
+      GLIBC_TUNABLES: ${{ matrix.glibc_tunables }}
     strategy:
       fail-fast: false
       matrix:
@@ -32,6 +35,10 @@ jobs:
             arch: x86        
           - os: ubuntu-latest
             version: 'min'
+            # Julia 1.9's libopenlibm.so requests an executable stack, which glibc >= 2.41
+            # refuses by default, so Julia 1.9 fails to start on ubuntu-latest. Allow it.
+            # See https://github.com/JuliaLang/julia/issues/57250
+            glibc_tunables: 'glibc.rtld.execstack=2'
           - os: ubuntu-latest
             version: 'nightly'
             
