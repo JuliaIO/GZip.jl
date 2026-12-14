@@ -3,7 +3,7 @@ using GZip: gzgetc, gzungetc, gzgets, gzputc, gzwrite, gzread, gzbuffer,
             Z_OK
 using Test
 
-test_infile = @__FILE__
+test_infile = joinpath(@__DIR__, "fixture.txt")
 
 @static if Sys.iswindows()
     gunzip = "gunzip.exe"
@@ -21,8 +21,8 @@ end
 
 function run_backend_tests(; backend=GZip.ZLIB)
     tmp = mktempdir()
-    test_compressed = joinpath(tmp, "runtests.jl.gz")
-    test_empty = joinpath(tmp, "empty.jl.gz")
+    test_compressed = joinpath(tmp, "fixture.txt.gz")
+    test_empty = joinpath(tmp, "empty.txt.gz")
 
     try
 
