@@ -70,8 +70,9 @@ function run_backend_tests(; backend=GZip.ZLIB)
         write(raw_file, zeros(UInt8, 10))
         close(raw_file)
 
-        if backend isa GZip.ZlibBackend && VersionNumber(GZip.libversion(backend)) >= v"1.3.2"
-            # zlib >= 1.3.2 treats a first member that fails before any output as junk
+        if backend isa GZip.ZlibBackend && v"1.3.2" <= VersionNumber(GZip.libversion(backend)) < v"1.4"
+            # Only zlib 1.3.2 treats a first member that fails before any output as junk;
+            # older and newer zlib versions report the error
             @test gzopen(x->read(x, String), test_compressed; backend) == ""
         else
             @test_throws Union{ArgumentError,ZError,GZError} gzopen(x->read(x, String), test_compressed; backend)
